@@ -158,13 +158,16 @@ canvas.hd{width:min(94vw,calc(68vh*16/9));aspect-ratio:16/9;border:2px solid #ff
 <div id="toast"></div>
  
 <script>
-// ================= CONFIGURA AQUÍ =================
+// ================= CONFIGURAR FOTOS y eso xd =================
 const NOMBRE = 'Nicolás';
 const MENSAJE = `Nico, que este año esté lleno de buenos juegos, buena música y gente que te quiere.
  
 Gracias por ser buen amigo.
 ¡Feliz cumpleaños!`;
-const FOTOS = [];      // ej: ['fotos/1.jpg','fotos/2.jpg']  (sin fotos usa marcadores)
+const FOTOS = [
+  'fotos/foto1.jpg',
+  'fotos/foto2.jpg'
+];
 const BIBLIOTECA = []; // Spotify: [{ nombre: 'Mosca - NSQK', url: 'https://open.spotify.com/album/ID' }, ...]
 const GIFT_SONG = '';  // ej: 'musica/margot.mp3'  (NSQK - Margot, suena en el regalo)
 const AD_MUSIC = '';   // ej: 'musica/anuncio.mp3'  (vacío = jingle sintético)
@@ -1028,7 +1031,6 @@ function foto(i) {
 }
  
 // ================= SPOTIFY =================
-// El reproductor de Spotify vive fuera de la pantalla de juego para que la música siga al volver al menú.
 const embed = u => u.split('?')[0].replace(/\/intl-[a-z-]+/, '').replace('open.spotify.com/', 'open.spotify.com/embed/');
 let spotCur = -1;
 const MUSIC = {
