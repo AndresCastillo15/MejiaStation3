@@ -15,3 +15,8 @@ En js/config.js, MUSICA_JUEGOS: pon la ruta de un mp3 de la carpeta musica/ para
 DINERO
 En js/config.js, PREMIOS (pesos por juego). Total 7000 = Premium 2500 + tienda 4500.
 Si cambias precios o premios, la consola del navegador avisa si ya no cuadra.
+
+MAPA DEL CODIGO (js/, en orden de carga)
+config (lo que editas) | estado, audio, avisos, fondo, utilidades (base) | arranque, pantallas, menu (consola)
+alma-roja, fnaf, ultrakill, zelda (juegos, uno por archivo) | tienda, terminal, anuncios, musica, regalo (extras)
+css/estilos.css esta dividido en secciones con comentarios: arranque, menu, juegos, carga y anuncios, modal, spotify, tienda, regalo.

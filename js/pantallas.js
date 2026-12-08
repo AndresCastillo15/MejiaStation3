@@ -34,7 +34,7 @@ async function launch(it) {
   if (busy || mode !== 'menu') return;
   busy = true; sfx.ok();
   await loadScreen('Cargando ' + it.label + '…', it.g.fast ? 700 : 1700);
-  if (it.locked) showAds(it.label + ' contiene anuncios'); else openScreen(it.g);
+  if (it.locked) showAds(it.label); else openScreen(it.g);
   $('#loading').classList.remove('on'); busy = false;
 }
 

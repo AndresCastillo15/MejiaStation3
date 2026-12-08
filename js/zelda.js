@@ -1,7 +1,7 @@
 // ================= JUEGO 4: LA PRADERA ENTERRADA (3 mapas: pradera, playa, castillo con jefe) =================
 // Personajes originales: el Aventurero y el Rey Sombrío.
-const ZPAL = { h: '#c88a3c', s: '#f2c79a', k: '#222', t: '#2a6fd6', p: '#8a5a2b', b: '#5a3a1e', d: '#8a5a1a', g: '#ffd23c', w: '#c9a06a', v: '#8a3fd0', V: '#c08cff', S: '#dfe8ff', r: '#d84a2a' };
-const ZBODY = ['...hhhh...', '..hhhhhh..', '.hhhhhhhh.', '..ssssss..', '..skssks..', '..ssssss..', '.tttttttt.', 'stttttttts', '.tttttttt.'];
+const ZPAL = { h: '#2f9a3c', H: '#6fe068', e: '#6fc060', s: '#9be08a', k: '#222', t: '#b0662a', p: '#8a5a2b', b: '#5a3a1e', d: '#8a5a1a', g: '#ffd23c', w: '#c9a06a', v: '#8a3fd0', V: '#c08cff', S: '#dfe8ff', r: '#d84a2a' };
+const ZBODY = ['....HH....', '...hhhh...', '..hhhhhh..', '.hhhhhhhh.', 'esssssssse', 'esskssksse', '.ssssssss.', '..tttttt..', '.stttttts.', '..tttttt..'];
 const ZLEGS = [['..pp..pp..', '..pp..pp..', '..bb..bb..'], ['...pp.pp..', '..pp...pp.', '..bb...bb.']];
 const ZPLAYER = ZLEGS.map(l => [...ZBODY, ...l]);
 const ZSLIME = [['...vvvv...', '..vvvvvv..', '.vvvvvvvv.', 'vkvvvvvkvv', 'vVvvvvvVvv', '.vvvvvvvv.', '.vv.vv.vv.'], ['..........', '...vvvv...', '.vvvvvvvv.', 'vkvvvvvkvv', 'vvvvvvvvvv', 'vvvvvvvvvv', 'vvv.vv.vvv']];
@@ -49,7 +49,7 @@ const ZELDA = {
     let boatT, chestT, treasureT;
     if (M === 1) treasureT = zpick(zreach(map, 1, 8), 9);
     if (M === 2) { boatT = zpick(zreach(map, 1, 8), 6); chestT = zpick(zreach(map, 10, 5), 3); }
-    let px = 24, py = M === 3 ? 88 : 136, fx = 1, fy = 0, hp = maxhp, inv = 0, swing = 0, down = 0, walk = 0, digs = 0, eT = 1.5, boardCd = 0;
+    let px = 24, py = M === 3 ? 88 : 136, fx = 1, fy = 0, hp = maxhp, inv = 0, swing = 0, down = 0, walk = 0, digs = 0, eT = 1.5, armed = true;
     let found = false, closed = false, phase = 0, boat = null, sailing = false, lw = null, parts = [], proj = [];
     let boss = M === 3 ? { x: 200, y: 80, hp: 20, hit: 0, t: 2, sl: 4, slam: 0 } : null;
 
@@ -143,7 +143,7 @@ const ZELDA = {
       proj = proj.filter(b => !b.dead && b.x > 0 && b.x < 256 && b.y > 0 && b.y < 160);
     }
     function update(dt) {
-      inv = Math.max(0, inv - dt); swing = Math.max(0, swing - dt); boardCd = Math.max(0, boardCd - dt);
+      inv = Math.max(0, inv - dt); swing = Math.max(0, swing - dt);
       parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
       if (down > 0) { down -= dt; if (down <= 0 && !closed) { closed = true; reopen(ZELDA); } return; }   // morir = volver a abrir el juego
       if (found) return;
@@ -157,11 +157,13 @@ const ZELDA = {
       }
       if (boat) {                                           // subir y bajar del bote
         const under = code(px | 0, py | 0);
-        if (!sailing && !boardCd && Math.hypot(px - boat.x, py - boat.y) < 16) { sailing = true; px = boat.x; py = boat.y; sfx.ok(); }
+        const bd = Math.hypot(px - boat.x, py - boat.y);
+        if (!sailing && (bd > 24 || (dx || dy) && dx * (boat.x - px) + dy * (boat.y - py) > 0)) armed = true;   // se vuelve a subir al caminar hacia el bote, no al bajar
+        if (!sailing && armed && bd < 14) { sailing = true; armed = false; px = boat.x; py = boat.y; sfx.ok(); }
         else if (sailing) {
           if (under === 4) lw = { x: px, y: py };
           boat.x = px; boat.y = py;
-          if (under === 0) { sailing = false; boardCd = 1; if (lw) { boat.x = lw.x; boat.y = lw.y; } }
+          if (under === 0) { sailing = false; if (lw) { boat.x = lw.x; boat.y = lw.y; } }
         }
       }
       if (M < 3) {
@@ -194,12 +196,12 @@ const ZELDA = {
       }
       if (M === 2) {
         if (c === 4 || c === 5) {
-          g.fillStyle = c === 5 ? '#1c5aa0' : '#2a7fd0'; g.fillRect(X, Y, 16, 16); g.fillStyle = 'rgba(255,255,255,.28)';
+          g.fillStyle = c === 5 ? '#3aa6d0' : '#5cc8ea'; g.fillRect(X, Y, 16, 16); g.fillStyle = 'rgba(255,255,255,.28)';
           const o = Math.sin(t * 2 + i + j) * 3; g.fillRect(X + 3 + o, Y + 5, 6, 1); g.fillRect(X + 8 - o, Y + 11, 5, 1); return;
         }
-        g.fillStyle = (i + j) % 2 ? '#e2cb80' : '#e8d28a'; g.fillRect(X, Y, 16, 16);
+        g.fillStyle = (i + j) % 2 ? '#efd99a' : '#f4e2a8'; g.fillRect(X, Y, 16, 16);
         if ((i * 7 + j * 13) % 6 === 0) { g.fillStyle = '#fff'; g.fillRect(X + 5, Y + 9, 2, 1); g.fillStyle = '#f9a'; g.fillRect(X + 11, Y + 4, 1, 1); }
-        if (c === 2) { g.fillStyle = '#7a5a2a'; g.fillRect(X + 7, Y + 6, 3, 10); g.fillStyle = '#2f9a44'; g.fillRect(X + 1, Y + 2, 14, 4); g.fillRect(X + 3, Y, 10, 3); g.fillRect(X + 4, Y + 5, 3, 3); g.fillRect(X + 10, Y + 5, 3, 3); }
+        if (c === 2) { g.fillStyle = '#7a5a2a'; g.fillRect(X + 7, Y + 6, 3, 10); g.fillStyle = '#3fb04a'; g.fillRect(X + 1, Y + 2, 14, 4); g.fillRect(X + 3, Y, 10, 3); g.fillRect(X + 4, Y + 5, 3, 3); g.fillRect(X + 10, Y + 5, 3, 3); }
         if (c === 3) { g.fillStyle = '#9a9488'; g.fillRect(X + 2, Y + 5, 12, 9); g.fillStyle = '#bcb6a8'; g.fillRect(X + 4, Y + 6, 5, 3); }
         return;
       }

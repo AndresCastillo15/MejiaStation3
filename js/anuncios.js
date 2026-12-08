@@ -14,15 +14,13 @@ let adTimers = [], adAudio = null, adPrev = 'menu', adAfter = null;
 const adMsg = () => MENSAJES_ANUNCIO[Math.random() * MENSAJES_ANUNCIO.length | 0];
 function showAds(name, after, sub = 'Los desarrolladores tienen sus trucos...') {
   adPrev = mode; adAfter = after; mode = 'ads'; const L = $('#ads'); let n = 0;
-  L.innerHTML = `<div id="adtxt"><span id="adbig"></span><small>${name.toUpperCase()}<br>${sub}</small></div><button id="adx">Cerrar anuncios (Esc)</button>`;
+  L.innerHTML = `<div id="adtxt"><span id="adbig">ATENCION: CONTIENE ANUNCIOS</span><small>${name.toUpperCase()}<br>${sub}</small></div><button id="adx">Cerrar anuncios (Esc)</button>`;
   $('#adx').onclick = closeAds; L.classList.add('on');
-  const big = () => { $('#adbig').textContent = adMsg(); };
-  big(); adTimers.push(setInterval(big, 1500));
   const add = () => {
     const d = document.createElement('div');
     d.className = 'ad'; d.style.cssText = `width:${rnd(150, 260)}px;left:${rnd(-2, 85)}%;top:${rnd(-2, 78)}%;--r:${rnd(-9, 9)}deg`;
-    d.innerHTML = '<div class="adh"><span></span><b>X</b></div><img alt="">';
-    d.querySelector('span').textContent = adMsg().toUpperCase(); d.querySelector('img').src = foto(n++);
+    d.innerHTML = '<div class="adh"><span>ANUNCIO</span><b>X</b></div><div class="adi"><img alt=""><em></em></div>';
+    d.querySelector('em').textContent = adMsg(); d.querySelector('img').src = foto(n++);
     d.querySelector('b').onclick = ev => { ev.stopPropagation(); d.remove(); add(); add(); sfx.hit(); };
     L.insertBefore(d, $('#adtxt'));
   };
