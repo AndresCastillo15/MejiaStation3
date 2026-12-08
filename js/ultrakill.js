@@ -8,9 +8,9 @@ const U_CHARGER = ['..ppp..', '.ppppp.', 'popppop', 'ppppppp', 'ppppppp', '.p.p.
 const ULTRA = {
   title: 'Ultrakill Mini', song: 'ultra',
   start(el) {
-    const { c, g } = pxCanvas(el, 320, 200, 'WASD mover. Mouse apuntar. Clic disparar. Espacio esquivar. Elimina 25 enemigos, cuidado con los que embisten. Esc salir.');
+    const { c, g } = pxCanvas(el, 320, 200, 'WASD mover. Mouse apuntar. Clic disparar. Espacio esquivar. Elimina 45 enemigos, cuidado con los que embisten. Esc salir.');
     c.style.cursor = 'none';
-    const GOAL = 25, RANKS = ['D', 'C', 'B', 'A', 'S'], RCOL = ['#888', '#4af', '#4f4', '#fa0', '#f33'];
+    const GOAL = 45, RANKS = ['D', 'C', 'B', 'A', 'S'], RCOL = ['#888', '#4af', '#4f4', '#fa0', '#f33'];
     let p, bl, en, eb, pt, kills, style, hp, inv, spawnT, shake, over, won, fire, dashT, dashCd, dir, down = false, aim = { x: 160, y: 100 };
 
     function reset() {

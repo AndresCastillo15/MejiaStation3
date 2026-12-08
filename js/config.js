@@ -1,18 +1,17 @@
 // ================= CONFIGURA AQUÍ =================
 const NOMBRE = 'Nicolás';
-const MENSAJE = `Nico, espero que esta mini consola te haya gustado, me esforce para hacerla bien <3
-recuerda q siempre tendras un amigo en mi, alguien que puede ayudarte uando quieras, tambien tienes a mas gente, que te quiere mucho, nunca lo olvides.
-
+const MENSAJE = `Nico, que este año esté lleno de buenos juegos, buena música y gente que te quiere.
 
 Gracias por ser buen amigo.
 ¡Feliz cumpleaños!`;
-const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de de amistad', 'Nunca cambies', 'Te lo mereces todo'];
+const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de buenas partidas', 'Nunca cambies', 'Te lo mereces todo'];
 const PRECIO_PREMIUM = 2500;
 const FOTOS = [
   'fotos/foto1.jpg',
   'fotos/foto2.jpg',
   'fotos/foto3.jpg'
 ];
+
 const BIBLIOTECA = [
   {
     nombre: 'Mosca - NSQK',
@@ -23,6 +22,8 @@ const BIBLIOTECA = [
     url: 'https://open.spotify.com/album/79TuXcubVSnQDvvvzEbIY2'
   }
 ];
+
+// Música local: coloca los archivos dentro de SONIDOS/.
 const GIFT_SONG = 'musica/MARGOT - Nsqk.mp3';
 const AD_MUSIC = 'sonidos/anuncios.mp3';
 const MUSICA_JUEGOS = { alma: '', fnaf: '', ultra: '', zelda: '', jefe: '' };   // ej: { alma: 'musica/alma.mp3', jefe: 'musica/jefe.mp3' }. Sin archivo, el juego queda en silencio

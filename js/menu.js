@@ -17,7 +17,7 @@ function cats() {
       { label: 'Alma Roja', icon: ico.heart, g: DODGE, desc: () => 'Esquiva todo. ¿Llegarás a 500 puntos?' },
       { label: 'Noches en Pizza Mejía', icon: ico.moon, g: FNAF, locked: !S.fnaf, desc: () => S.fnaf ? 'Sobrevive 3 noches.' : 'Contiene anuncios.' },
       { label: 'Ultrakill Mini', icon: ico.bolt, g: ULTRA, locked: !S.utkll, desc: () => S.utkll ? 'Mata, esquiva y mantén el estilo.' : 'Contiene anuncios.' },
-      { label: 'La Pradera Enterrada', icon: ico.shovel, g: ZELDA, locked: !S.tloz, desc: () => S.tloz ? 'El tesoro no puede ser mejor.' : 'Contiene anuncios.' }
+      { label: 'La Pradera Enterrada', icon: ico.shovel, g: ZELDA, locked: !S.tloz, desc: () => S.tloz ? 'Tres mapas, un barco y un rey oscuro.' : 'Contiene anuncios.' }
     ] },
     { name: 'Música', icon: ico.note, items: [{ label: 'Spotify', g: MUSIC, fast: 1, desc: () => S.premium ? 'Premium: sin anuncios.' : 'Plan Free: con anuncios.' }] },
     { name: 'Tienda', icon: ico.bag, items: [{ label: 'Tienda de objetos', g: SHOPUI, fast: 1, desc: () => 'Temas y coleccionables para tu consola.' }] }
