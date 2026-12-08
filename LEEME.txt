@@ -1,0 +1,17 @@
+MejiaStation 3
+
+index.html      abre este archivo en el navegador
+css/estilos.css todos los estilos
+js/config.js    TODO lo que debes editar: mensaje, fotos, Spotify, canción del regalo, sonidos
+js/*.js         un archivo por parte: nucleo (estado, audio, menú) y uno por juego
+fotos/          pon aquí las fotos (y escribe sus nombres en FOTOS de config.js)
+musica/         mp3 del regalo y de los anuncios
+sonidos/        sonidos opcionales que reemplazan los sintéticos
+
+MUSICA POR JUEGO
+En js/config.js, MUSICA_JUEGOS: pon la ruta de un mp3 de la carpeta musica/ para cada juego
+(alma, fnaf, ultra, zelda, jefe). El Zelda usa "jefe" en el ultimo mapa. Vacio = sin musica.
+
+DINERO
+En js/config.js, PREMIOS (pesos por juego). Total 7000 = Premium 2500 + tienda 4500.
+Si cambias precios o premios, la consola del navegador avisa si ya no cuadra.
