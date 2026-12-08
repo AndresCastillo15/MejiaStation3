@@ -1,10 +1,11 @@
 // ================= CONFIGURA AQUÍ =================
 const NOMBRE = 'Nicolás';
-const MENSAJE = `Nico, que este año esté lleno de buenos juegos, buena música y gente que te quiere.
+const MENSAJE = `Nico, espero que te haya gustado mucho esta mini pagina con jueguitos, me esforce en que sean de tu agrado, recuerda que siempre estaremos para ti, yo, y todos tus amigos,
+te queremos mucho <3.
 
 Gracias por ser buen amigo.
 ¡Feliz cumpleaños!`;
-const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de buenas partidas', 'Nunca cambies', 'Te lo mereces todo'];
+const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de amistad', 'Nunca cambies', 'Te lo mereces todo'];
 const PRECIO_PREMIUM = 2500;
 const FOTOS = [
   'fotos/foto1.jpg',
