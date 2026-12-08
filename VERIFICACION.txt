@@ -1,0 +1,5 @@
+Separación de archivos realizada desde Texto pegado(1).txt.
+HTML: index.html
+CSS: styles.css
+JavaScript: script.js
+Verificación de sintaxis JavaScript: correcta.
