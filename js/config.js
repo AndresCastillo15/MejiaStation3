@@ -8,7 +8,11 @@ Gracias por ser buen amigo.
 ¡Feliz cumpleaños!`;
 const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de de amistad', 'Nunca cambies', 'Te lo mereces todo'];
 const PRECIO_PREMIUM = 2500;
-const FOTOS = [];      // ej: ['fotos/1.jpg','fotos/2.jpg']  (sin fotos usa marcadores)
+const FOTOS = [
+  'fotos/foto1.jpg',
+  'fotos/foto2.jpg',
+  'fotos/foto3.jpg'
+];
 const BIBLIOTECA = [
   {
     nombre: 'Mosca - NSQK',
