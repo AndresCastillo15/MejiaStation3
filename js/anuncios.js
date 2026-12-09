@@ -30,7 +30,7 @@ function showAds(name, after, sub = 'Los desarrolladores tienen sus trucos...') 
   adTimers.push(setTimeout(() => { $('#adx').style.display = 'block'; }, 4000));
 }
 function closeAds() {
-  if ($('#adx').style.display !== 'block') return;   // los anuncios no se cierran de inmediato
+  if ($('#adx').style.display !== 'block') return;
   adTimers.forEach(t => { clearInterval(t); clearTimeout(t); }); adTimers = [];
   if (adAudio) { adAudio.pause(); adAudio = null; }
   $('#ads').classList.remove('on'); setTimeout(() => { $('#ads').innerHTML = ''; }, 500);

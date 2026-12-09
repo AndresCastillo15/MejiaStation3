@@ -6,7 +6,7 @@ const TERM = {
     const log = $('#tlog'), inp = $('#tcmd');
     let dead = false, busyCmd = false;
     const print = s => { const d = document.createElement('div'); d.textContent = s; log.appendChild(d); log.scrollTop = 1e9; return d; };
-    async function prog(label, done) {          // barra de progreso de mentira
+    async function prog(label, done) {          
       const d = print(label);
       for (let i = 0; i <= 20; i++) {
         if (dead) return false;
@@ -34,7 +34,7 @@ const TERM = {
         S.final = 1; save(); await sleep(900);
         if (!dead) { closeScreen(); ci = CATS.length - 1; ii = 0; buildMenu(); }
       },
-      'reset -all': async () => {                // borra todo el progreso y deja la consola como recién encendida
+      'reset -all': async () => {                
         Object.assign(S, structuredClone(DEF)); save(); hueT = menuHue(); spotCur = -1;
         const w = $('#spotwrap'); if (w) w.innerHTML = '';
         print('Progreso borrado. Volviendo al menú...'); await sleep(900);

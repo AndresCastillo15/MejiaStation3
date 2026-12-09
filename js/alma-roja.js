@@ -1,4 +1,4 @@
-// ================= JUEGO 1: ALMA ROJA (estilo Deltarune, pixel art) =================
+// ================= JUEGO 1: ALMA ROJA =================
 const SPR = {
   heart: ['.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'],
   dot: ['.XXX.', 'XXXXX', 'XXXXX', 'XXXXX', '.XXX.'],
@@ -9,9 +9,9 @@ const DODGE = {
   title: 'Alma Roja', song: 'alma',
   start(el) {
     const { c, g } = pxCanvas(el, 320, 200, 'Flechas o WASD, o arrastra con el dedo. Esc para salir');
-    const BX = 85, BY = 38, BW = 150, BH = 104;           // caja de combate
+    const BX = 85, BY = 38, BW = 150, BH = 104;         
     let hx, hy, hp, inv, t, bl, over, paused, tm, ptr;
-    const lvl = () => 1 + Math.floor(t / 8);              // sube cada 8 s
+    const lvl = () => 1 + Math.floor(t / 8);          
     const score = () => Math.floor(t * 10);
 
     function reset() {

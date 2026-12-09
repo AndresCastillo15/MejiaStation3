@@ -1,5 +1,5 @@
 // ================= JUEGO 4: LA PRADERA ENTERRADA (3 mapas: pradera, playa con puente y arco, castillo con jefe) =================
-// Personajes originales: el Aventurero y el Rey Sombrío.
+// Personajes originales: link y el Rey Sombrío.
 const ZPAL = { h: '#2f9a3c', H: '#6fe068', e: '#6fc060', s: '#9be08a', k: '#222', t: '#b0662a', p: '#8a5a2b', b: '#5a3a1e', d: '#8a5a1a', g: '#ffd23c', w: '#c9a06a', v: '#8a3fd0', V: '#c08cff', S: '#dfe8ff', r: '#d84a2a' };
 const ZBODY = ['....HH....', '...hhhh...', '..hhhhhh..', '.hhhhhhhh.', 'esssssssse', 'esskssksse', '.ssssssss.', '..tttttt..', '.stttttts.', '..tttttt..'];
 const ZLEGS = [['..pp..pp..', '..pp..pp..', '..bb..bb..'], ['...pp.pp..', '..pp...pp.', '..bb...bb.']];
@@ -15,7 +15,7 @@ const ZTEXT = {
   2: 'La playa está partida por el mar. Cava en tu isla: algo enterrado puede tender un puente.',
   3: 'El castillo. Golpea al Rey Sombrío con X o dispárale de lejos con C. Recoge los corazones que aparecen.'
 };
-const ZH = (i, j, n) => ((i * 73856093 ^ j * 19349663) >>> 0) % n;     // ruido fijo por casilla: decoración que no parpadea
+const ZH = (i, j, n) => ((i * 73856093 ^ j * 19349663) >>> 0) % n;     
 const ZSOLID = c => c === 1 || c === 3;
 
 // 0 suelo, 1 pared/árbol, 2 arbusto/palmera, 3 roca/pilar, 4 mar, 5 mar profundo, 6 puente
@@ -84,8 +84,6 @@ const ZELDA = {
     
 async function foundChest() {
   found = true;
-
-  // El sonido no debe impedir que continúe el juego.
   try {
     sfx.chest();
   } catch (error) {

@@ -1,7 +1,7 @@
 // ---------- trofeos y avisos ----------
 const peso = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const toastQ = []; let toastBusy = false;
-async function toast(title, sub, snd) {            // avisos en cola, uno tras otro
+async function toast(title, sub, snd) {       
   toastQ.push([title, sub, snd]); if (toastBusy) return; toastBusy = true;
   while (toastQ.length) {
     const [a, b, s] = toastQ.shift(), t = $('#toast');

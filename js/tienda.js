@@ -21,7 +21,7 @@ function spriteCanvas(it, scale) {
   c.width = w; c.height = h; spr(c.getContext('2d'), it.spr, w / 2, h / 2, it.pal);
   c.style.cssText = `image-rendering:pixelated;width:${w * scale}px;height:${h * scale}px`; return c;
 }
-function renderShelf() {             // vitrina del menú principal: los coleccionables que compraste
+function renderShelf() {             
   const s = $('#shelf'); s.innerHTML = '';
   SHOP.filter(it => it.spr && S.owned[it.id]).forEach(it => { const c = spriteCanvas(it, 4); c.title = it.name; s.appendChild(c); });
 }

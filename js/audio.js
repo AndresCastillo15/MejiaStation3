@@ -61,7 +61,6 @@ function detenerSonidos() {
   sonidosActivos.clear();
 }
 
-// Conecta los sonidos configurados con sus archivos MP3
 Object.keys(sfx).forEach(k => {
   const f = sfx[k];
 

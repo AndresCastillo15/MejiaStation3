@@ -14,23 +14,32 @@ const FOTOS = Array.from({ length: 75 }, (_, i) =>
 const BIBLIOTECA = [
   {
     nombre: 'Mosca - NSQK',
-    url: 'https://open.spotify.com/album/5CIFqAiWMZ4ZxS9BvUBC6Q'
+    url: 'https://open.spotify.com/intl-es/album/5CIFqAiWMZ4ZxS9BvUBC6q?si=mYS6nlqtTHeIacEaZz03Jw'
   },
   {
     nombre: 'OMAKASE - Alvaro Dias',
     url: 'https://open.spotify.com/album/79TuXcubVSnQDvvvzEbIY2'
+  },
+  {
+    nombre: 'Un Regalito mio',
+    url: 'https://open.spotify.com/playlist/6aJW74pwBTjL059lfjJqrL?si=f54276c5c21046a7&pt=5898b60aae9a297eec383f745b95a5ef'
+  },
+  {
+    nombre: 'DAISY - rusowsky',
+    url: 'https://open.spotify.com/intl-es/album/0o1RGF3A02UN1aVAX1SLuQ?si=BM1mRGZwQJGrvBdTekVOcg'
+  },
+  {
+    nombre: 'Soy un fatalista - Easykid',
+    url: 'https://open.spotify.com/intl-es/album/5Ggkzq2WtTf1EV1yFWTWmd?si=KiZknhLuQWKeC3IKdux22A'
   }
 ];
 
-// Música local: coloca los archivos dentro de SONIDOS/.
 const GIFT_SONG = 'musica/MARGOT - Nsqk.mp3';
 const AD_MUSIC = 'sonidos/anuncios.mp3';
 const MUSICA_JUEGOS = { alma: 'musica/068. Death By Glamour (UNDERTALE Soundtrack) - Toby Fox.mp3', fnaf: 'musica/Fan (Office) [Sound Effect] - FNAF Sounds.mp3', ultra: 'musica/meganeko - The Cyber Grind (Ultrakill Soundtrack) - meganeko.mp3', zelda: 'musica/29 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 29 Mini Game - OptimusPike.mp3', jefe: 'musica/77 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 77 Ganondorf Battle - OptimusPike.mp3' };   // ej: { alma: 'musica/alma.mp3', jefe: 'musica/jefe.mp3' }. Sin archivo, el juego queda en silencio
-const PREMIOS = { dodge: 1000, fnaf: 1500, ut: 1000, zelda1: 1000, zelda2: 1000, zelda3: 1500 };   // dinero por juego; suma 7000 = Premium + toda la tienda
+const PREMIOS = { dodge: 1000, fnaf: 1500, ut: 1000, zelda1: 1000, zelda2: 1000, zelda3: 1500 };  
 const SONIDOS = {
   chest: 'sonidos/8 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 08 Item Catch - OptimusPike.mp3',
   scare: 'sonidos/jumpscare.mp3',
   sinluz: 'sonidos/sinluz.mp3'
-};    // reemplaza sonidos: boot welcome tick ok back trophy hit scare door win. ej: { susto: 'sonidos/susto.mp3' }
-// ==================================================
-
+};

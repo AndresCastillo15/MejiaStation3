@@ -10,7 +10,7 @@ const GIFT = {
     const w = async ms => { await sleep(ms); if (dead) throw 0; };
     if (GIFT_SONG) { audio = new Audio(GIFT_SONG); audio.volume = .7; audio.play().catch(() => {}); }
 
-    function fly(i) {                          // una foto sale de detrás del texto, girando y alejándose, y se desvanece
+    function fly(i) {                         
       const d = document.createElement('div'); d.className = 'gp'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i); root.appendChild(d);
       const a = i * 2.4 + rnd(-.4, .4), far = rnd(.65, .95) * Math.max(innerWidth, innerHeight), x = Math.cos(a) * far, y = Math.sin(a) * far * .75, r = rnd(-70, 70);
       const T = (k, s, rot) => `translate(-50%,-50%) translate(${x * k}px,${y * k}px) scale(${s}) rotate(${rot}deg)`;

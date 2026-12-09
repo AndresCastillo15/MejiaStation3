@@ -1,5 +1,4 @@
 // ================= SPOTIFY (Free con anuncios / Premium) =================
-// El reproductor de Spotify vive fuera de la pantalla de juego para que la música siga al volver al menú.
 const embed = u => u.split('?')[0].replace(/\/intl-[a-z-]+/, '').replace('open.spotify.com/', 'open.spotify.com/embed/');
 let spotCur = -1;
 const MUSIC = {

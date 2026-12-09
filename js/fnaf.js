@@ -1,5 +1,4 @@
-// ================= JUEGO 2: NOCHES EN PIZZA MEJIA (mecánica tipo FNAF 1) =================
-// Personajes originales: Conejo y Gallina (puertas), Zorro (cala, corre por la izquierda), Oso (el más lento, solo avanza si no lo miras).
+// ================= JUEGO 2: NOCHES EN PIZZA MEJIA =================
 const CAMS = ['Escenario', 'Comedor', 'Cocina', 'Cala del zorro', 'Pasillo izq.', 'Pasillo der.', 'Baños', 'Almacén'];
 const ROUTES = { r: [1, 2, 8, 5, 'D'], h: [1, 2, 3, 7, 6, 'D'], o: [1, 2, 3, 6, 'D'] };
 const SIDE = { r: 'L', h: 'R', o: 'R' };
