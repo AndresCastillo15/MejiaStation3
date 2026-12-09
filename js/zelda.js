@@ -82,7 +82,7 @@ const ZELDA = {
       for (const x of [7, 8, 9]) { await sleep(320); if (closed) return; map[ZBRIDGE_ROW][x] = 6; sfx.tick(); puff(x * 16 + 8, ZBRIDGE_ROW * 16 + 8, '#c8955a', 6); }
     }
     async function foundChest() {
-      found = true; sfx.win(); hint.textContent = M === 1 ? 'Encontraste un cofre.' : 'Encontraste un arco.';
+      found = true; sfx.chest(); hint.textContent = M === 1 ? 'Encontraste un cofre.' : 'Encontraste un arco.';
       const id = M === 1 ? 'zelda1' : 'zelda2';
       if (M === 2) { S.bow = 1; save(); }
       reward(id, M === 1 ? 'Pradera enterrada' : 'Cofre de la isla'); trophy(id, M === 1 ? 'Tesoro de la pradera' : 'Un arco para el jefe');
