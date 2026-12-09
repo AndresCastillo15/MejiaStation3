@@ -10,8 +10,7 @@ const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy 
 const PRECIO_PREMIUM = 2500;
 const FOTOS = Array.from({ length: 75 }, (_, i) =>
   `fotos/foto (${i + 1}).jpg`
-);
-
+).sort(() => Math.random() - 0.5);
 const BIBLIOTECA = [
   {
     nombre: 'Mosca - NSQK',

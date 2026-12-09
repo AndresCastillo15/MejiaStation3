@@ -50,7 +50,7 @@ const GIFT = {
     function rise(i) {                         // foto que sube como en unos créditos
       const d = document.createElement('div'); d.className = 'gp cr'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i);
       d.style.left = (4 + (i % 3) * 20 + rnd(-2, 2)) + 'vw'; root.appendChild(d); const r = rnd(-6, 6);
-      d.animate([{ transform: `translateY(105vh) rotate(${r}deg)` }, { transform: `translateY(-70vh) rotate(${r}deg)` }], { duration: 11000, easing: 'linear', fill: 'forwards' }).onfinish = () => d.remove();
+      d.animate([{ transform: `translateY(105vh) rotate(${r}deg)`, opacity: 0 }, { opacity: 1, offset: .12 }, { transform: `translateY(-70vh) rotate(${r}deg)`, opacity: 0, filter: 'blur(3px)' }], { duration: 11000, easing: 'linear', fill: 'forwards' })   // aparece abajo y se desvanece al subir.onfinish = () => d.remove();
     }
     function balloon() {
       const b = document.createElement('div'); b.className = 'bl'; b.style.cssText = `left:${rnd(2, 96)}vw;--c:hsl(${rnd(0, 360) | 0},80%,58%)`; root.appendChild(b);
@@ -69,14 +69,13 @@ const GIFT = {
       try {
         on('#ehint', false); on('#paper', false); await w(1300);
         env.style.transition = 'none'; env.classList.remove('away'); env.style.opacity = 0; env.style.transform = T(0, .15); env.offsetWidth;   // el sobre vuelve desde atrás
-        env.style.transition = 'opacity 1.2s,transform 1.8s ease-out'; env.style.opacity = 1; env.style.transform = T(0, 1); await w(2000);
+        env.style.transition = 'opacity 1.2s,transform 1.8s cubic-bezier(.2,.8,.2,1)'; env.style.opacity = 1; env.style.transform = T(0, 1); await w(2000);
         env.classList.remove('open'); env.style.cursor = 'default'; await w(1300);                                                           // cierra la carta
-        env.style.transition = 'transform 1.6s ease-in-out'; env.style.transform = T(180); tone(220, .4, 'triangle', .04, 0, 330); await w(2000);   // gira hacia atrás
-        env.style.transition = 'all 1.8s ease-in-out'; Object.assign(env.style, { left: '83vw', width: '34vw', height: '100vh' }); await w(2000); // vertical, a la derecha
+        env.style.transition = 'transform 1.8s cubic-bezier(.6,0,.2,1)'; env.style.transform = T(180); tone(220, .4, 'triangle', .04, 0, 330); await w(2000);   // gira hacia atrás
+        env.style.transition = 'all 2s cubic-bezier(.6,0,.2,1)'; Object.assign(env.style, { left: '83vw', width: '34vw', height: '100vh' }); await w(2000); // vertical, a la derecha
         lights(); on('#gend'); loop_(() => rnd(750, 1100), balloon); loop_(1500, rise);
       } catch (e) {}
     }
     return () => { dead = true; if (audio) audio.pause(); };
   }
 };
-
