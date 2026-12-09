@@ -9,9 +9,9 @@ const U_CHARGER = ['..ppp..', '.ppppp.', 'popppop', 'ppppppp', 'ppppppp', '.p.p.
 const ULTRA = {
   title: 'Ultrakill Mini', song: 'ultra',
   start(el) {
-    const { c, g } = pxCanvas(el, 320, 200, 'WASD mover. Mouse apuntar. Clic disparar. Espacio esquivar. Elimina 150 enemigos. Recoge las armas que sueltan. Espacio esquivar. Esc salir.');
+    const { c, g } = pxCanvas(el, 320, 200, 'WASD mover. Mouse apuntar. Clic disparar. Espacio esquivar. Elimina 250 enemigos. Recoge las armas que sueltan. Espacio esquivar. Esc salir.');
     c.style.cursor = 'none';
-    const GOAL = 150, PICK = { m: ['MINIGUN', '#ff8a00'], t: ['TRIPLE', '#ff0'], e: ['ESCUDO', '#6ff'] }, RANKS = ['D', 'C', 'B', 'A', 'S'], RCOL = ['#888', '#4af', '#4f4', '#fa0', '#f33'];
+    const GOAL = 250, PICK = { m: ['MINIGUN', '#ff8a00'], t: ['TRIPLE', '#ff0'], e: ['ESCUDO', '#6ff'] }, RANKS = ['D', 'C', 'B', 'A', 'S'], RCOL = ['#888', '#4af', '#4f4', '#fa0', '#f33'];
     let p, bl, en, eb, pt, kills, style, hp, inv, spawnT, shake, over, won, fire, dashT, dashCd, dir, pk, wep, wt, sh, rings, nextDrop, down = false, aim = { x: 160, y: 100 };
 
     function reset() {
@@ -22,7 +22,7 @@ const ULTRA = {
     const burst = (x, y, n, col) => { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), v = rnd(20, 90); pt.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.3, .7), col }); } };
     function hit(d) {
       if (inv > 0 || dashT > 0) return;
-      if (sh > 0) { sh--; inv = .5; shake = 3; sfx.hit(); if (!sh) wave(); return; }   // el escudo absorbe el golpe, al romperse explota
+      if (sh > 0) { sh--; inv = .5; shake = 3; sfx.hit(); if (!sh) wave(); return; }   // el escudo absorbe el golpe; al romperse explota
       hp -= d; inv = .6; shake = 4; style = Math.max(0, style - 30); sfx.hit(); burst(p.x, p.y, 8, '#e03030');
       if (hp <= 0) over = true;
     }
@@ -101,7 +101,7 @@ const ULTRA = {
         if (e) { e.hp--; b.dead = true; burst(b.x, b.y, 3, '#c22'); }
       });
       const dead = en.filter(e => e.hp <= 0);
-      dead.forEach(e => {                            
+      dead.forEach(e => {                            // la sangre cura y sube el estilo
         kills++; style = Math.min(100, style + 22); hp = Math.min(100, hp + 8); shake = 3; burst(e.x, e.y, 12, '#c22'); noise(.12, .15); tone(180, .15, 'square', .06, 0, 60);
         if (kills >= nextDrop) { nextDrop = kills + 10 + Math.random() * 7 | 0; pk.push({ x: Math.max(12, Math.min(308, e.x)), y: Math.max(12, Math.min(188, e.y)), k: 'mte'[Math.random() * 3 | 0], life: 12 }); }
       });

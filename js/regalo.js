@@ -4,13 +4,13 @@ const GIFT = {
   start(el) {
     const wrap = $('#spotwrap'); if (wrap) { wrap.innerHTML = ''; spotCur = -1; }   // corta Spotify
     el.innerHTML = `<div id="gift"><div class="gt" id="g1">siempre pensamos en ti...</div><div class="gt" id="g2">aunque no lo creas, siempre estuvimos ahí</div>
-      <div id="env"><div class="ef"></div><div class="fl"></div></div><div id="ehint">haz clic en el sobre</div><div id="paper"></div><div id="gend">Esc para volver al menú</div></div>`;
+      <div id="env"><div class="fr"><div class="ef"></div><div class="fl"></div></div><div class="eb"></div></div><div id="ehint">haz clic en el sobre</div><div id="paper"></div><div id="gend">Esc para volver al menú</div></div>`;
     const root = $('#gift'), on = (id, v = true) => $(id).classList.toggle('on', v);
     let dead = false, audio = null;
     const w = async ms => { await sleep(ms); if (dead) throw 0; };
     if (GIFT_SONG) { audio = new Audio(GIFT_SONG); audio.volume = .7; audio.play().catch(() => {}); }
 
-    function fly(i) {                         
+    function fly(i) {                          // una foto sale de detrás del texto, girando y alejándose, y se desvanece
       const d = document.createElement('div'); d.className = 'gp'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i); root.appendChild(d);
       const a = i * 2.4 + rnd(-.4, .4), far = rnd(.65, .95) * Math.max(innerWidth, innerHeight), x = Math.cos(a) * far, y = Math.sin(a) * far * .75, r = rnd(-70, 70);
       const T = (k, s, rot) => `translate(-50%,-50%) translate(${x * k}px,${y * k}px) scale(${s}) rotate(${rot}deg)`;
@@ -30,16 +30,52 @@ const GIFT = {
         on('#env'); on('#ehint');
       } catch (e) { /* se cerró la pantalla */ }
     })();
-    const env = $('#env');
+    const env = $('#env'); env.querySelector('.eb').textContent = GIFT_BACK;
+    let stage = 0, ready = false;
     env.onclick = async () => {
-      if (env.classList.contains('open') || !env.classList.contains('on')) return;
+      if (stage || !env.classList.contains('on')) return;
+      stage = 1;
       env.classList.add('open'); on('#ehint', false); tone(220, .3, 'triangle', .04, 0, 330);
       try {
         await w(1100); env.classList.add('away');
         $('#paper').textContent = MENSAJE; on('#paper'); trophy('gift', 'Completaste MejiaStation 3');
-        await w(7000); on('#gend');
+        await w(7000); ready = true; $('#ehint').textContent = 'haz clic otra vez'; $('#ehint').classList.add('low'); on('#ehint');
       } catch (e) {}
     };
+    root.addEventListener('click', () => { if (stage === 1 && ready) finale(); });
+
+    // ---------- final: el sobre vuelve, se cierra, gira y se queda a la derecha; créditos, luces y globos ----------
+    const T = (rot = 0, sc = 1) => `translate(-50%,-50%) perspective(900px) rotateY(${rot}deg) scale(${sc})`;
+    const loop_ = (ms, f) => (async () => { try { for (let i = 0; ; i++) { f(i); await w(typeof ms === 'function' ? ms() : ms); } } catch (e) {} })();
+    function rise(i) {                         // foto que sube como en unos créditos
+      const d = document.createElement('div'); d.className = 'gp cr'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i);
+      d.style.left = (4 + (i % 3) * 20 + rnd(-2, 2)) + 'vw'; root.appendChild(d); const r = rnd(-6, 6);
+      d.animate([{ transform: `translateY(105vh) rotate(${r}deg)` }, { transform: `translateY(-70vh) rotate(${r}deg)` }], { duration: 11000, easing: 'linear', fill: 'forwards' }).onfinish = () => d.remove();
+    }
+    function balloon() {
+      const b = document.createElement('div'); b.className = 'bl'; b.style.cssText = `left:${rnd(2, 96)}vw;--c:hsl(${rnd(0, 360) | 0},80%,58%)`; root.appendChild(b);
+      b.animate([{ transform: 'translate(0,0) rotate(-4deg)' }, { transform: `translate(${rnd(-40, 40)}px,-60vh) rotate(5deg)`, offset: .5 }, { transform: `translate(${rnd(-40, 40)}px,-125vh) rotate(-4deg)` }],
+        { duration: rnd(8000, 13000), easing: 'linear', fill: 'forwards' }).onfinish = () => b.remove();
+    }
+    function lights() {                        // luces de navidad en el borde
+      const L = document.createElement('div'); L.id = 'lights'; root.appendChild(L);
+      const cols = ['#ff3b3b', '#ffd23c', '#3bd96a', '#3b9cff', '#ff5ad8', '#ff9a2e'], nx = Math.ceil(innerWidth / 38), ny = Math.ceil(innerHeight / 38), pts = [];
+      for (let i = 0; i <= nx; i++) pts.push([i / nx * 100 + '%', '6px'], [i / nx * 100 + '%', 'calc(100% - 6px)']);
+      for (let j = 1; j < ny; j++) pts.push(['6px', j / ny * 100 + '%'], ['calc(100% - 6px)', j / ny * 100 + '%']);
+      pts.forEach(([x, y], k) => { const b = document.createElement('i'); b.style.cssText = `left:${x};top:${y};--c:${cols[k % cols.length]};animation-delay:${(k * .17) % 1.6}s`; L.appendChild(b); });
+    }
+    async function finale() {
+      stage = 2;
+      try {
+        on('#ehint', false); on('#paper', false); await w(1300);
+        env.style.transition = 'none'; env.classList.remove('away'); env.style.opacity = 0; env.style.transform = T(0, .15); env.offsetWidth;   // el sobre vuelve desde atrás
+        env.style.transition = 'opacity 1.2s,transform 1.8s ease-out'; env.style.opacity = 1; env.style.transform = T(0, 1); await w(2000);
+        env.classList.remove('open'); env.style.cursor = 'default'; await w(1300);                                                           // cierra la carta
+        env.style.transition = 'transform 1.6s ease-in-out'; env.style.transform = T(180); tone(220, .4, 'triangle', .04, 0, 330); await w(2000);   // gira hacia atrás
+        env.style.transition = 'all 1.8s ease-in-out'; Object.assign(env.style, { left: '83vw', width: '34vw', height: '100vh' }); await w(2000); // vertical, a la derecha
+        lights(); on('#gend'); loop_(() => rnd(750, 1100), balloon); loop_(1500, rise);
+      } catch (e) {}
+    }
     return () => { dead = true; if (audio) audio.pause(); };
   }
 };
