@@ -29,7 +29,7 @@ const MUSICA_JUEGOS = { alma: 'musica/068. Death By Glamour (UNDERTALE Soundtrac
 const PREMIOS = { dodge: 1000, fnaf: 1500, ut: 1000, zelda1: 1000, zelda2: 1000, zelda3: 1500 };   // dinero por juego; suma 7000 = Premium + toda la tienda
 const SONIDOS = {
   chest: 'sonidos/8 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 08 Item Catch - OptimusPike.mp3',
-  scare: 'sonidos/FNAF 1 Jumpscare Sound Effect #shorts #fnaf #soundeffects - SoundEffects for FUN.mp3',
+  scare: 'sonidos/jumpscare.mp3',
   sinluz: 'sonidos/sinluz.mp3'
 };    // reemplaza sonidos: boot welcome tick ok back trophy hit scare door win. ej: { susto: 'sonidos/susto.mp3' }
 // ==================================================

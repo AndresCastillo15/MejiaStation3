@@ -28,7 +28,49 @@ const sfx = {
   hit: () => { noise(.25, .25); tone(140, .25, 'square', .1, 0, 50); },
   scare: () => { noise(1, .5); tone(90, 1, 'sawtooth', .2, 0, 40); tone(1400, .8, 'square', .08, 0, 300); },
   door: () => { noise(.15, .3); tone(70, .2, 'square', .15, 0, 40); },
+
+  chest: () => {},
+  sinluz: () => {},
+
   win: () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, .5, 'triangle', .07, i * .12))
 };
-Object.keys(sfx).forEach(k => { const f = sfx[k]; sfx[k] = () => SONIDOS[k] ? new Audio(SONIDOS[k]).play().catch(() => {}) : f(); });
+// Control de efectos de sonido activos
+const sonidosActivos = new Set();
+
+function reproducirArchivoSonido(ruta) {
+  const audio = new Audio(ruta);
+  sonidosActivos.add(audio);
+
+  audio.addEventListener('ended', () => sonidosActivos.delete(audio), { once: true });
+  audio.addEventListener('error', () => sonidosActivos.delete(audio), { once: true });
+
+  audio.play().catch(error => {
+    console.warn('No se pudo reproducir el sonido:', ruta, error);
+    sonidosActivos.delete(audio);
+  });
+
+  return audio;
+}
+
+function detenerSonidos() {
+  sonidosActivos.forEach(audio => {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+
+  sonidosActivos.clear();
+}
+
+// Conecta los sonidos configurados con sus archivos MP3
+Object.keys(sfx).forEach(k => {
+  const f = sfx[k];
+
+  sfx[k] = () => {
+    if (SONIDOS[k]) {
+      return reproducirArchivoSonido(SONIDOS[k]);
+    }
+
+    return f();
+  };
+});
 
