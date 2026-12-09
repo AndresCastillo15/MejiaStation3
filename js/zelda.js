@@ -81,16 +81,49 @@ const ZELDA = {
       bridgeOn = true; digs = 0; sfx.win(); hint.textContent = 'Desenterraste unas tablas. Se arma un puente sobre el mar. Cruza y busca el cofre en la otra isla.';
       for (const x of [7, 8, 9]) { await sleep(320); if (closed) return; map[ZBRIDGE_ROW][x] = 6; sfx.tick(); puff(x * 16 + 8, ZBRIDGE_ROW * 16 + 8, '#c8955a', 6); }
     }
-    async function foundChest() {
-      found = true; sfx.chest(); hint.textContent = M === 1 ? 'Encontraste un cofre.' : 'Encontraste un arco.';
-      const id = M === 1 ? 'zelda1' : 'zelda2';
-      if (M === 2) { S.bow = 1; save(); }
-      reward(id, M === 1 ? 'Pradera enterrada' : 'Cofre de la isla'); trophy(id, M === 1 ? 'Tesoro de la pradera' : 'Un arco para el jefe');
-      await sleep(1400); if (closed) return;
-      await modal(M === 1 ? 'Tesoro encontrado' : 'Obtuviste el arco',
-        M === 1 ? 'Dentro había un mapa de la costa. Zarpas hacia una playa partida por el mar.' : 'Con la tecla C disparas flechas de lejos. Te servirá contra el Rey Sombrío, que te espera en el castillo.');
-      if (closed) return; S.zmap = M + 1; save(); closed = true; reopen(ZELDA);
-    }
+    
+async function foundChest() {
+  found = true;
+
+  // El sonido no debe impedir que continúe el juego.
+  try {
+    sfx.chest();
+  } catch (error) {
+    console.warn('No se pudo reproducir el sonido del cofre:', error);
+  }
+
+  hint.textContent = M === 1
+    ? 'Encontraste un cofre.'
+    : 'Encontraste un arco.';
+
+  const id = M === 1 ? 'zelda1' : 'zelda2';
+
+  if (M === 2) {
+    S.bow = 1;
+    save();
+  }
+
+  reward(id, M === 1 ? 'Pradera enterrada' : 'Cofre de la isla');
+  trophy(id, M === 1 ? 'Tesoro de la pradera' : 'Un arco para el jefe');
+
+  await sleep(1400);
+  if (closed) return;
+
+  await modal(
+    M === 1 ? 'Tesoro encontrado' : 'Obtuviste el arco',
+    M === 1
+      ? 'Dentro había un mapa de la costa. Zarpas hacia una playa partida por el mar.'
+      : 'Con la tecla C disparas flechas de lejos. Te servirá contra el Rey Sombrío, que te espera en el castillo.'
+  );
+
+  if (closed) return;
+
+  S.zmap = M + 1;
+  save();
+  closed = true;
+  reopen(ZELDA);
+}
+
     async function victory() {
       const b = { ...boss }; boss.dead = true; proj = []; sfx.win(); puff(b.x, b.y, '#ff6', 40); puff(b.x, b.y, '#c08cff', 30);
       S.zelda = 1; S.zmap = 1; save(); reward('zelda3', 'Rey Sombrío derrotado'); trophy('zelda3', 'Derrotaste al Rey Sombrío');

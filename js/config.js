@@ -28,7 +28,7 @@ const AD_MUSIC = 'sonidos/anuncios.mp3';
 const MUSICA_JUEGOS = { alma: 'musica/068. Death By Glamour (UNDERTALE Soundtrack) - Toby Fox.mp3', fnaf: 'musica/Fan (Office) [Sound Effect] - FNAF Sounds.mp3', ultra: 'musica/meganeko - The Cyber Grind (Ultrakill Soundtrack) - meganeko.mp3', zelda: 'musica/29 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 29 Mini Game - OptimusPike.mp3', jefe: 'musica/77 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 77 Ganondorf Battle - OptimusPike.mp3' };   // ej: { alma: 'musica/alma.mp3', jefe: 'musica/jefe.mp3' }. Sin archivo, el juego queda en silencio
 const PREMIOS = { dodge: 1000, fnaf: 1500, ut: 1000, zelda1: 1000, zelda2: 1000, zelda3: 1500 };   // dinero por juego; suma 7000 = Premium + toda la tienda
 const SONIDOS = {
-  chest: 'sonidos/(8 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 08 Item Catch - OptimusPike.mp3',
+  chest: 'sonidos/8 - The Legend of Zelda Ocarina of Time Complete Soundtrack - 08 Item Catch - OptimusPike.mp3',
   scare: 'sonidos/FNAF 1 Jumpscare Sound Effect #shorts #fnaf #soundeffects - SoundEffects for FUN.mp3',
   sinluz: 'sonidos/sinluz.mp3'
 };    // reemplaza sonidos: boot welcome tick ok back trophy hit scare door win. ej: { susto: 'sonidos/susto.mp3' }

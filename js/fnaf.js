@@ -14,7 +14,18 @@ const CFG = {
 const BASE = { r: '#5b6fb8', h: '#d8b032', z: '#b5622c', o: '#7a5232' };
 const MAPC = { 4: [0, 0, 1], 1: [1, 0, 2], 3: [3, 0, 1], 8: [0, 1, 1], 2: [1, 1, 2], 7: [3, 1, 1], 5: [0, 2, 1], 6: [3, 2, 1] };
 const HOURS = ['12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM'];
+function detenerAudioApagon() {
+  // Detiene todos los sonidos y músicas que estén activos.
+  if (typeof audio !== 'undefined') {
+  }
+  if (typeof stopGameMusic === 'function') {
+    stopGameMusic();
+  }
 
+  if (typeof detenerSonidos === 'function') {
+    detenerSonidos();
+  }
+}
 const FNAF = {
   title: 'Noches en Pizza Mejía',
   song: 'fnaf',
@@ -315,9 +326,6 @@ const FNAF = {
       }
 
       if (phase !== 'play') return;
-
-      // Si se acaba la energía, el reloj de la noche se detiene.
-      // Freddy ataca 69 segundos después del apagón.
       if (pOut) {
         pOutT -= dt;
 
@@ -334,20 +342,19 @@ const FNAF = {
 
       power -= (1 + dL + dR + lL + lR + cam) * cfg.dr * dt;
 
-      // ---------- APAGÓN ----------
-      if (power <= 0 && !pOut) {
-        power = 0;
-        pOut = true;
-        pOutT = 69;
+// ---------- APAGÓN ----------
+if (power <= 0 && !pOut) {
+  power = 0;
+  pOut = true;
+  pOutT = 69;
 
-        dL = dR = lL = lR = cam = false;
+  dL = dR = lL = lR = cam = false;
 
-        // Reproduce la canción del apagón.
-        sfx.sinluz();
+  detenerAudioApagon();
+  sfx.sinluz();
 
-        sync();
-      }
-
+  sync();
+}
       ['r', 'h', 'o'].forEach(k => {
         const ai = cfg[k];
         const o = A[k];
