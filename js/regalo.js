@@ -8,7 +8,7 @@ const GIFT = {
     const root = $('#gift'), on = (id, v = true) => $(id).classList.toggle('on', v);
     let dead = false, audio = null;
     const w = async ms => { await sleep(ms); if (dead) throw 0; };
-    if (GIFT_SONG) { audio = new Audio(GIFT_SONG); audio.volume = .7; audio.play().catch(() => {}); }
+    if (GIFT_SONG) { stopSong(); audio = songAudio = new Audio(GIFT_SONG); audio.volume = .7; audio.play().catch(() => {}); }   // songAudio: así baja de volumen al cerrar
 
     function fly(i) {                          // una foto sale de detrás del texto, girando y alejándose, y se desvanece
       const d = document.createElement('div'); d.className = 'gp'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i); root.appendChild(d);
@@ -31,7 +31,7 @@ const GIFT = {
       } catch (e) { /* se cerró la pantalla */ }
     })();
     const env = $('#env'); env.querySelector('.eb').textContent = GIFT_BACK;
-    let stage = 0, ready = false;
+    let stage = 0, ready = false, halt = false;
     env.onclick = async () => {
       if (stage || !env.classList.contains('on')) return;
       stage = 1;
@@ -46,7 +46,7 @@ const GIFT = {
 
     // ---------- final: el sobre vuelve, se cierra, gira y se queda a la derecha; créditos, luces y globos ----------
     const T = (rot = 0, sc = 1) => `translate(-50%,-50%) perspective(900px) rotateY(${rot}deg) scale(${sc})`;
-    const loop_ = (ms, f) => (async () => { try { for (let i = 0; ; i++) { f(i); await w(typeof ms === 'function' ? ms() : ms); } } catch (e) {} })();
+    const loop_ = (ms, f) => (async () => { try { for (let i = 0; !halt; i++) { f(i); await w(typeof ms === 'function' ? ms() : ms); } } catch (e) {} })();
     function rise(i) {                         // foto que sube como en unos créditos
       const d = document.createElement('div'); d.className = 'gp cr'; d.innerHTML = '<img alt="">'; d.firstChild.src = foto(i);
       d.style.left = (4 + (i % 3) * 20 + rnd(-2, 2)) + 'vw'; root.appendChild(d); const r = rnd(-6, 6);
@@ -76,6 +76,18 @@ const GIFT = {
         lights(); on('#gend'); loop_(() => rnd(750, 1100), balloon); loop_(1500, rise);
       } catch (e) {}
     }
+    // ---------- huevo de pascua ----------
+    (async () => {
+      try {
+        await w(320000); halt = true; stage = 3;
+        root.classList.add('fadeall'); stopSong(3000); await w(3200);
+        root.querySelectorAll('.gp,.bl,#lights').forEach(n => n.remove());
+        root.insertAdjacentHTML('beforeend', `<div id="end"><div class="pol"><img alt="" src="${GIFT_END}"><span>Con mucho cariño</span>
+          <svg class="stk" viewBox="0 0 100 100"><path d="M50 4l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 36l31-4z" fill="#ffd23c" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+          <path d="M50 22l7 16 17 2-13 12 4 17-15-9-15 9 4-17L26 40l17-2z" fill="#ff8a1a"/><path d="M20 22q6-10 16-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg></div></div>`);
+        trophy('egg', 'Huevo de pascua');
+      } catch (e) {}
+    })();
     return () => { dead = true; if (audio) audio.pause(); };
   }
 };

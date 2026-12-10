@@ -6,8 +6,15 @@ async function loadScreen(txt, ms = 1600) {
   b.style.transition = 'width ' + ms + 'ms cubic-bezier(.3,.6,.4,1)'; b.style.width = '100%';
   await sleep(ms + 250);
 }
+const FADE_MS = 900;     // duración del desvanecimiento al cerrar un juego o el regalo
 let stopFn = null, songAudio = null;
-function stopSong() { if (songAudio) { songAudio.pause(); songAudio = null; } }
+function stopSong(ms = 0) {                          // ms > 0: la música baja de volumen hasta apagarse
+  const a = songAudio; songAudio = null; if (!a) return;
+  if (!ms) return a.pause();
+  const v0 = a.volume, t0 = performance.now(), id = setInterval(() => {
+    const k = (performance.now() - t0) / ms; if (k >= 1) { clearInterval(id); a.pause(); } else a.volume = v0 * (1 - k);
+  }, 40);
+}
 function playSong(key, fallback) {                    // canción de fondo del juego (MUSICA_JUEGOS en config.js)
   stopSong(); const f = MUSICA_JUEGOS[key] || MUSICA_JUEGOS[fallback]; if (!f) return;
   songAudio = new Audio(f); songAudio.loop = true; songAudio.volume = .5; songAudio.play().catch(() => {});
@@ -17,11 +24,13 @@ function openScreen(g) {
   $('#stitle').textContent = g.title; $('#sbody').innerHTML = '';
   $('#screen').classList.add('on'); playSong(g.song); stopFn = g.start($('#sbody')) || null;   // start devuelve su limpieza
 }
-function closeScreen() {
-  if (stopFn) stopFn(); stopFn = null; stopSong();
+let closing = false;
+async function closeScreen() {                        // la pantalla se desvanece y la música baja, y recién después se limpia el juego
+  if (closing || mode !== 'game') return; closing = true; mode = 'fade'; bgOn = true;
+  $('#screen').classList.remove('on'); stopSong(FADE_MS); await sleep(FADE_MS);
+  if (stopFn) stopFn(); stopFn = null;
   if (game) game.onkey = null;
-  game = null; $('#sbody').innerHTML = '';
-  $('#screen').classList.remove('on'); mode = 'menu'; bgOn = true; buildMenu();
+  game = null; $('#sbody').innerHTML = ''; mode = 'menu'; buildMenu(); closing = false;
 }
 async function reopen(g) {                           // como cerrar y volver a abrir el juego
   if (busy) return; busy = true;
@@ -37,4 +46,3 @@ async function launch(it) {
   if (it.locked) showAds(it.label); else openScreen(it.g);
   $('#loading').classList.remove('on'); busy = false;
 }
-
