@@ -163,3 +163,4 @@ canvas.hd{width:min(94vw,calc(68vh*16/9));aspect-ratio:16/9;border:2px solid #ff
 .pol img{display:block;max-width:min(78vw,640px);max-height:66vh;background:#222}
 .pol span{position:absolute;left:20px;bottom:14px;font:italic 30px "Brush Script MT","Segoe Script","Snell Roundhand",cursive;color:#2b2620}
 .stk{position:absolute;right:-26px;top:-26px;width:84px;transform:rotate(14deg);filter:drop-shadow(0 3px 4px #0008)}
+.cf{position:absolute;top:0;z-index:11;pointer-events:none;border-radius:1px}

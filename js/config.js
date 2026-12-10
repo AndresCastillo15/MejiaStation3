@@ -6,7 +6,7 @@ te queremos mucho <3.
 Gracias por ser buen amigo.
 ¡Feliz cumpleaños!`;
 const GIFT_BACK = 'espero nunca olvides quienes estuvieron contigo, aunque puede que no nos volvamos a ver, agradecemos los momentos contigo.';   // texto en la parte de atrás del sobre (final del regalo)
-const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de amistad', 'Nunca cambies', 'Te lo mereces todo'];
+const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de amistad', 'Nunca cambies', 'Te lo mereces todo', 'Sigue siempre asi!', 'Lo vas a lograr todo'];
 const PRECIO_PREMIUM = 2500;
 const FOTOS = Array.from({ length: 75 }, (_, i) =>
   `fotos/foto (${i + 1}).jpg`
@@ -35,6 +35,7 @@ const BIBLIOTECA = [
   }
 ];
 
+const GIFT_BACK2 = 'Todos estos recuerdos... nunca nos olvides nico, nosotros nunca lo haremos, cada imagen es como volver a vivirlo, te queremos mucho!!.'; 
 const GIFT_END = 'theend/theend.jpg';  
 const GIFT_SONG = 'musica/MARGOT - Nsqk.mp3';
 const AD_MUSIC = 'sonidos/anuncios.mp3';
