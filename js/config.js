@@ -8,9 +8,9 @@ Gracias por ser buen amigo.
 const GIFT_BACK = 'espero nunca olvides quienes estuvieron contigo, aunque puede que no nos volvamos a ver, agradecemos los momentos contigo.';   // texto en la parte de atrás del sobre (final del regalo)
 const MENSAJES_ANUNCIO = ['Feliz cumpleaños, ' + NOMBRE, 'Eres el mejor', 'Hoy es tu día', 'Gracias por ser tan buen amigo', 'Eres un crack', 'Otro año más de amistad', 'Nunca cambies', 'Te lo mereces todo', 'Sigue siempre asi!', 'Lo vas a lograr todo'];
 const PRECIO_PREMIUM = 2500;
-const FOTOS = Array.from({ length: 75 }, (_, i) =>
+const FOTOS = Array.from({ length: 85 }, (_, i) =>
   `fotos/foto (${i + 1}).jpg`
-);
+).sort(() => Math.random() - 0.5);
 
 const BIBLIOTECA = [
   {
